@@ -1,0 +1,133 @@
+Table dimensions: (731, 16)
+Type of date column: datetime64[ns]
+Period covered: 2011-01-01 - 2012-12-31
+Total null cells: 0
+Repeated rows: 0
+Repeated dates: 0
+Rows where casual + registered matches cnt: 731 / 731
+Zero-humidity records: 1 ['2011-03-10']
+      dteday  season season_name  weathersit           sky_condition      temp    temp_c
+0 2011-01-01       1      Winter           2          Mist or cloudy  0.344167  8.175849
+1 2011-01-02       1      Winter           2          Mist or cloudy  0.363478  9.083466
+2 2011-01-03       1      Winter           1  Clear or partly cloudy  0.196364  1.229108
+3 2011-01-04       1      Winter           1  Clear or partly cloudy  0.200000  1.400000
+4 2011-01-05       1      Winter           1  Clear or partly cloudy  0.226957  2.666979
+
+Start date, end date and length of every season:
+                   min        max  count
+season_name                             
+Winter      2011-01-01 2012-12-31    181
+Spring      2011-03-21 2012-06-20    184
+Summer      2011-06-21 2012-09-22    188
+Fall        2011-09-23 2012-12-20    178
+
+Monthly breakdown of winter (21 Dec - 20 Mar):
+                 min        max  count
+cal_month                             
+1         2011-01-01 2012-01-31     62
+2         2011-02-01 2012-02-29     57
+3         2011-03-01 2012-03-20     40
+12        2011-12-21 2012-12-31     22
+
+Record count for each weather code:
+weathersit
+1    463
+2    247
+3     21
+Name: count, dtype: int64
+Temperature span (°C): -5.2 / 32.5
+Observations: 731
+Average: 4504.3
+Middle value: 4548.0
+Standard deviation: 1937.2
+Quartiles: 3152.0 / 5956.0 (range 2804.0)
+Skewness: -0.05
+Outlier limits: [-1054.0, 10162.0]
+Outlier count: 0
+Quietest day: 2012-10-29 (22 rides)
+Busiest day: 2012-09-15 (8714 rides)
+
+Three weakest days:
+    dteday  cnt season_name          sky_condition
+2012-10-29   22        Fall     Light rain or snow
+2011-01-27  431      Winter Clear or partly cloudy
+2012-12-26  441      Winter     Light rain or snow
+Typical daily demand per year: {2011: 3740.0, 2012: 5927.0}
+Chart written: fig1_daily_rentals_distribution.png
+                        n_days     mid     avg
+sky_condition                                 
+Clear or partly cloudy     463  4844.0  4876.8
+Mist or cloudy             247  4040.0  4035.9
+Light rain or snow          21  1817.0  1803.3
+Drop in median from clear to light rain/snow: 62.5%
+Seasonal split of light rain/snow days: {'Fall': 10, 'Winter': 4, 'Summer': 4, 'Spring': 3}
+Chart written: fig2_rentals_by_weather.png
+Correlation of temperature with demand: 0.63 (731 days)
+Chart written: fig3_temperature_vs_rentals.png
+cal_year     2011    2012
+cal_month                
+1           38189   96744
+2           48215  103137
+3           64045  164875
+4           94870  174224
+5          135821  195865
+6          143512  202830
+7          141341  203607
+8          136691  214503
+9          127418  218573
+10         123511  198841
+11         102167  152664
+12          87323  123713
+Days recorded each year: {2011: 365, 2012: 366}
+Annual ride totals: {2011: 1243103, 2012: 2049576}
+Growth from 2011 to 2012: +64.9%
+Months in which 2012 beat 2011: 12 / 12
+Best month of 2011: 6 (143512 rides)
+Best month of 2012: 9 (218573 rides)
+Chart written: fig4_monthly_rentals_trend.png
+             n_days  corr
+season_name              
+Winter          181  0.67
+Spring          184  0.48
+Summer          188 -0.03
+Fall            178  0.40
+Correlation across all days: 0.63
+season_name  Winter  Spring  Summer  Fall
+cal_year                                 
+2011           0.59    0.77    0.02  0.43
+2012           0.81    0.42   -0.33  0.63
+Chart written: fig5_temperature_by_season.png
+instant                int64
+dteday        datetime64[ns]
+season                 int64
+yr                     int64
+mnth                   int64
+holiday                int64
+weekday                int64
+workingday             int64
+weathersit             int64
+temp                 float64
+atemp                float64
+hum                  float64
+windspeed            float64
+casual                 int64
+registered             int64
+cnt                    int64
+       instant               dteday   season       yr     mnth  holiday  weekday  workingday  weathersit     temp    atemp      hum  windspeed    casual  registered       cnt
+count  731.000                  731  731.000  731.000  731.000  731.000  731.000     731.000     731.000  731.000  731.000  731.000    731.000   731.000     731.000   731.000
+mean   366.000  2012-01-01 00:00:00    2.497    0.501    6.520    0.029    2.997       0.684       1.395    0.495    0.474    0.628      0.190   848.176    3656.172  4504.349
+min      1.000  2011-01-01 00:00:00    1.000    0.000    1.000    0.000    0.000       0.000       1.000    0.059    0.079    0.000      0.022     2.000      20.000    22.000
+25%    183.500  2011-07-02 12:00:00    2.000    0.000    4.000    0.000    1.000       0.000       1.000    0.337    0.338    0.520      0.135   315.500    2497.000  3152.000
+50%    366.000  2012-01-01 00:00:00    3.000    1.000    7.000    0.000    3.000       1.000       1.000    0.498    0.487    0.627      0.181   713.000    3662.000  4548.000
+75%    548.500  2012-07-01 12:00:00    3.000    1.000   10.000    0.000    5.000       1.000       2.000    0.655    0.609    0.730      0.233  1096.000    4776.500  5956.000
+max    731.000  2012-12-31 00:00:00    4.000    1.000   12.000    1.000    6.000       1.000       3.000    0.862    0.841    0.972      0.507  3410.000    6946.000  8714.000
+std    211.166                  NaN    1.111    0.500    3.452    0.167    2.005       0.465       0.545    0.183    0.163    0.142      0.077   686.622    1560.256  1937.211
+Required fields present: True
+Correlation of humidity with demand: -0.10 (731 days)
+                count  median
+humidity_group               
+Q1 driest         184  4587.0
+Q2                182  4762.5
+Q3                182  4710.5
+Q4 wettest        183  4035.0
+Typical humidity for each sky condition: {'Clear or partly cloudy': 0.57, 'Light rain or snow': 0.89, 'Mist or cloudy': 0.73}
